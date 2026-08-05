@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
 import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
 import {
   SAMPLE_ZOOM,
   MAP_MAX_ZOOM,
@@ -92,8 +91,13 @@ export default function MapView({
   onMoveEndRef.current = onMoveEnd;
 
   useEffect(() => {
-    if (mapRef.current || !containerRef.current) return;
-    const map = L.map(containerRef.current, {
+    const el = containerRef.current;
+    if (!el || mapRef.current) return;
+
+    // StrictMode remonta o efeito; limpa resíduos do Leaflet no container.
+    el.innerHTML = '';
+
+    const map = L.map(el, {
       center: [DEFAULT_LAT, DEFAULT_LON],
       zoom: DEFAULT_ZOOM,
       minZoom: MAP_MIN_ZOOM,
@@ -116,8 +120,9 @@ export default function MapView({
 
     reportsLayerRef.current = L.layerGroup().addTo(map);
 
-    // Garante layout correto após o container montar.
-    requestAnimationFrame(() => map.invalidateSize());
+    requestAnimationFrame(() => {
+      map.invalidateSize();
+    });
 
     return () => {
       markerRef.current = null;

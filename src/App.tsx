@@ -418,8 +418,6 @@ function App() {
 
   return (
     <div className="relative h-screen w-screen overflow-hidden bg-slate-950 font-sans text-white">
-      <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 pointer-events-none" />
-
       {threeD ? (
         <GlobeView active={threeD} marker={markerPos} />
       ) : (

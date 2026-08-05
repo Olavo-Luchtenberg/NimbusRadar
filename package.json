@@ -1,14 +1,20 @@
 {
-  "name": "vite-react-typescript-starter",
+  "name": "nimbus-radar",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "NimbusRadar — monitor de chuvas com radar ao vivo",
+  "author": "Olavo Luchtenberg",
+  "main": "electron/main.cjs",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit -p tsconfig.app.json"
+    "typecheck": "tsc --noEmit -p tsconfig.app.json",
+    "desktop": "vite build && electron .",
+    "desktop:dev": "electron .",
+    "dist:win": "vite build && electron-builder --win portable"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.4",
@@ -26,6 +32,8 @@
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.1",
     "autoprefixer": "^10.4.18",
+    "electron": "^34.5.8",
+    "electron-builder": "^25.1.8",
     "eslint": "^9.9.1",
     "eslint-plugin-react-hooks": "^5.1.0-rc.0",
     "eslint-plugin-react-refresh": "^0.4.11",
@@ -35,5 +43,41 @@
     "typescript": "^5.5.3",
     "typescript-eslint": "^8.3.0",
     "vite": "^5.4.2"
+  },
+  "build": {
+    "appId": "com.nimbusradar.app",
+    "productName": "NimbusRadar",
+    "copyright": "Copyright © Olavo Luchtenberg",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "forceCodeSigning": false,
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "NimbusRadar-${version}-portable.${ext}"
+    },
+    "portable": {
+      "artifactName": "NimbusRadar.exe"
+    }
   }
 }
